@@ -2,9 +2,7 @@
 
 A minimal Bluetooth A2DP speaker: an ESP32-WROOM-32 dev board receives audio over Bluetooth and streams it as I2S to a PCM5102A DAC breakout, which drives a 3.5 mm line-out / headphones.
 
-![ESP32 wired to PCM5102A DAC](docs/esp32-pcm5102-wiring.jpg)
-
-![ESP32 and PCM5102A powered up with 3.5 mm plug](docs/esp32-pcm5102-powered.jpg)
+![ESP32 wired to a PCM5102A DAC, powered up with a 3.5 mm plug](docs/esp32-pcm5102-powered.jpg)
 
 ## Hardware
 
