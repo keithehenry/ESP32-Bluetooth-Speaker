@@ -32,17 +32,13 @@ The ESP32 does not supply an MCLK; the PCM5102A generates its own clock from BCK
 
 ### Configuring the PCM5102A jumper pads
 
-The purple breakout has solder-jumper pads on the back that set the chip's operating mode. These are the usual settings for an ESP32 A2DP sink; check yours against the pad labels:
+The purple breakout has four pairs of solder-jumper pads on the back that set the chip's mode pins (`FMT`, `DEMP`, `FLT`, `XSMT`):
 
-| Pad   | Setting          | Why |
-|-------|------------------|-----|
-| SCK   | bridged to GND   | selects the internal PLL so the DAC runs from BCK without an MCLK |
-| FMT   | bridged to GND   | standard I2S data format |
-| FLT   | bridged to GND (or left open) | normal filter roll-off |
-| DEMP  | bridged to GND (or left open) | de-emphasis off |
-| XSMT  | bridged to 3V3 (or VIN) | unmutes the output; if left low the DAC stays muted and you get silence |
+![PCM5102A jumper pads on the back of the board](docs/esp32-pcm5102-jumpers.jpg)
 
-The most common failure is forgetting **XSMT**: the LED lights, the board pairs, and nothing comes out of the jack.
+For an ESP32 A2DP sink, leave them bridged as the board's factory markings show: `FMT` low (standard I2S), `DEMP` low (de-emphasis off), `FLT` low (normal filter), `XSMT` high (output unmuted — if it is low the board pairs and the LED lights, but the jack is silent).
+
+Also tie the **SCK** pin to **GND**. SCK is on the front header next to BCK; pulling it low selects the PCM5102A's internal PLL so the DAC runs from BCK alone, with no MCLK needed from the ESP32.
 
 ## Build and flash
 
